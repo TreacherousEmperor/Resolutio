@@ -13,7 +13,7 @@ const RIOT_ERRORS = {
 };
 
 async function riotFetch(host, path, apiKey) {
-  const key = apiKey || config.riotApiKey;
+  const key = (apiKey || config.riotApiKey).trim();
   if (!key) throw new HttpError(401, ...RIOT_ERRORS[401]);
 
   let res;
@@ -27,6 +27,10 @@ async function riotFetch(host, path, apiKey) {
   }
 
   if (res.ok) return res.json();
+
+  // Pro ladění vypíšeme, co přesně Riot odpověděl (bez klíče).
+  const body = await res.text().catch(() => '');
+  console.warn(`Riot ${res.status} na ${host}${path} (klíč ${key.slice(0, 10)}…${key.slice(-4)}, délka ${key.length}): ${body.slice(0, 200)}`);
 
   const known = RIOT_ERRORS[res.status];
   if (res.status === 429) {
