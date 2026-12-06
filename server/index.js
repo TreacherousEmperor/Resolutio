@@ -1,12 +1,10 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
+// Vstupní bod serveru: načte konfiguraci a spustí Express aplikaci.
+const config = require('./src/config');
+const app = require('./src/app');
 
-const app = express();
-app.use(cors({ origin: 'http://localhost:5173' }));
-app.use(express.json());
-
-app.get('/api/health', (req, res) => res.json({ ok: true }));
-
-const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.listen(config.port, () => {
+  console.log(`Server running on http://localhost:${config.port}`);
+  if (!config.riotApiKey) {
+    console.warn('RIOT_API_KEY není nastavený: Riot endpointy budou fungovat jen s klíčem z hlavičky X-Riot-Token.');
+  }
+});
