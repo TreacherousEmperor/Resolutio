@@ -1,0 +1,453 @@
+/* ==========================================================================
+   Resolutio – globální styly
+   Jen tmavý režim (bez přepínače). Barvy a písma podle návrhu ve Figmě.
+   ========================================================================== */
+
+:root {
+  /* Barvy */
+  --navy: #07182d;
+  --bg: #0b1628;
+  --bg-deep: #0d0e14;
+  --card: #111f35;
+  --card-2: #16233a;
+  --surface: #1a1b22;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  --gold: #f2b824;
+  --gold-soft: rgba(242, 184, 36, 0.12);
+  --gold-border: rgba(242, 184, 36, 0.45);
+  --blue: #6c8cf5;
+  --blue-soft: rgba(108, 140, 245, 0.16);
+  --purple: #8b5cf6;
+  --green: #3fcf8e;
+  --red: #f06a6a;
+  --red-soft: rgba(240, 106, 106, 0.12);
+
+  --text: #f2f3f7;
+  --text-2: #a9adbd;
+  --text-3: #6f7486;
+
+  /* Písma */
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --radius: 10px;
+  --radius-lg: 14px;
+  --container: 1400px;
+
+  color-scheme: dark;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg-deep);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Rozložení ---------- */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.app-shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(1100px 380px at 25% -60px, rgba(110, 70, 190, 0.28), transparent 70%),
+    radial-gradient(900px 320px at 90% 0, rgba(60, 80, 160, 0.18), transparent 70%),
+    var(--bg-deep);
+}
+
+.app-main {
+  flex: 1;
+  padding: 56px 0 72px;
+}
+
+.page-header {
+  margin-bottom: 28px;
+}
+
+.page-header h1:not(.about-title) {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.page-header p {
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: 1.05rem;
+  max-width: 760px;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: 14px;
+}
+
+/* ---------- Tlačítka ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+  background: #22232c;
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #141414;
+}
+
+.btn-primary:hover {
+  background: #ffc83a;
+}
+
+.btn-outline-gold {
+  background: transparent;
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+
+.btn-outline-gold:hover {
+  background: var(--gold-soft);
+}
+
+.btn-danger {
+  background: var(--red-soft);
+  border-color: rgba(240, 106, 106, 0.4);
+  color: var(--red);
+}
+
+.btn-danger:hover {
+  background: rgba(240, 106, 106, 0.2);
+}
+
+.btn-lg {
+  padding: 13px 22px;
+  font-size: 1rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--blue);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.link-muted {
+  color: var(--text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Karty ---------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.card-accent-blue {
+  border-bottom: 2px solid var(--blue);
+}
+
+.card-accent-gold {
+  border-bottom: 2px solid var(--gold);
+}
+
+.card-accent-purple {
+  border-bottom: 2px solid var(--purple);
+}
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.card-title {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.card-meta {
+  font-size: 0.78rem;
+  color: var(--text-3);
+}
+
+/* ---------- Drobné prvky ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.badge-gold {
+  background: var(--gold-soft);
+  color: var(--gold);
+  border: 1px solid rgba(242, 184, 36, 0.3);
+}
+
+.badge-blue {
+  background: var(--blue-soft);
+  color: #9fb4ff;
+}
+
+.badge-muted {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-2);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--gold-border);
+  text-decoration: none;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.avatar-round {
+  border-radius: 50%;
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
+.text-blue {
+  color: #8ea6ff;
+}
+
+.text-red {
+  color: var(--red);
+}
+
+.text-green {
+  color: var(--green);
+}
+
+.text-muted {
+  color: var(--text-2);
+}
+
+.text-dim {
+  color: var(--text-3);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Formuláře ---------- */
+
+.field-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  background: #0e0f14;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--blue);
+}
+
+.form-error {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--red);
+}
+
+/* Segmentový přepínač (Ranked Solo / Flex, Log in / Sign up, ...) */
+.segmented {
+  display: inline-flex;
+  padding: 4px;
+  gap: 2px;
+  background: #0e0f14;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.segmented button {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.segmented button.active {
+  background: #262833;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Upozornění Riot Games */
+.riot-notice {
+  border: 1px solid var(--gold-border);
+  background: rgba(242, 184, 36, 0.06);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  font-size: 0.85rem;
+  color: var(--text-2);
+}
+
+.riot-notice strong {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .app-main {
+    padding: 32px 0 48px;
+  }
+}
