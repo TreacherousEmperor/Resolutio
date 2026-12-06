@@ -50,6 +50,18 @@ Open http://localhost:5173, pick a region and paste your Riot development key fr
 [developer.riotgames.com](https://developer.riotgames.com). The key is kept in the browser's
 localStorage and sent to the backend in the `X-Riot-Token` header with each request.
 
+### Key not accepted?
+
+Check the key straight against Riot, without the frontend:
+
+```bash
+cd server
+npm run check-key -- RGAPI-your-key EUW
+```
+
+`200` means the key works. `401`/`403` means Riot rejects the key itself. The server terminal also
+prints Riot's answer whenever a request fails.
+
 ## Project structure
 
 ```
@@ -93,7 +105,7 @@ Riot endpoints take `?region=EUW` (default EUW) and use the `X-Riot-Token` heade
 | Method | Path | What it does |
 | --- | --- | --- |
 | GET | `/api/health` | Server is running |
-| GET | `/api/key/check` | Checks the API key (status-v4) |
+| GET | `/api/key/check` | Checks the API key (champion-v3) |
 | GET | `/api/account/:gameName/:tagLine` | Riot ID to PUUID (account-v1) |
 | GET | `/api/summoner/:puuid` | Level and profile icon (summoner-v4) |
 | GET | `/api/rotation` | Free champion rotation (champion-v3) |

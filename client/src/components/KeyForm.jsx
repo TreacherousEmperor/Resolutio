@@ -30,8 +30,10 @@ function KeyForm({ layout = 'stacked', redirectTo = '/home' }) {
       connect(trimmed, region)
       navigate(redirectTo)
     } catch (err) {
-      if (err.code === 'API_KEY_INVALID' || err.code === 'API_KEY_MISSING') {
-        setError('Riot didn’t accept this key. It may be expired or mistyped, so generate a new one.')
+      if (err.code === 'API_KEY_INVALID') {
+        setError('Riot didn’t accept this key (403). It may be expired or mistyped, so generate a new one.')
+      } else if (err.code === 'API_KEY_MISSING') {
+        setError('The key didn’t reach Riot (401). Restart the server and try again.')
       } else if (err.code === 'RATE_LIMITED') {
         setError('Too many requests right now. Wait a few seconds and try again.')
       } else {

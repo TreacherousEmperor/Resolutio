@@ -1,7 +1,7 @@
 // Testovací endpointy pro Riot Games API. Slouží k ověření, že komunikace
 // frontend -> backend -> Riot funguje. Region se posílá jako ?region=EUW.
 //
-// GET /api/key/check                         ověří API klíč (status-v4)
+// GET /api/key/check                         ověří API klíč (champion-v3)
 // GET /api/account/:gameName/:tagLine        Riot ID -> PUUID (account-v1)
 // GET /api/summoner/:puuid                   úroveň a ikona hráče (summoner-v4)
 // GET /api/rotation                          free champion rotation (champion-v3)
@@ -16,7 +16,7 @@ const QUEUES = ['RANKED_SOLO_5x5', 'RANKED_FLEX_SR'];
 
 // Klíč uživatele z frontendu (hlavička X-Riot-Token); jinak se použije klíč z .env.
 function userKey(req) {
-  return req.get('x-riot-token') || undefined;
+  return req.get('x-riot-token')?.trim() || undefined;
 }
 
 function regionFrom(req) {
@@ -27,8 +27,9 @@ function regionFrom(req) {
 
 router.get('/key/check', async (req, res) => {
   const region = regionFrom(req);
-  const status = await riotFetch(region.platform, '/lol/status/v4/platform-data', userKey(req));
-  res.json({ ok: true, region: region.code, platform: status.name });
+  // champion-v3 funguje s každým vývojovým klíčem, proto je nejlepší na ověření.
+  await riotFetch(region.platform, '/lol/platform/v3/champion-rotations', userKey(req));
+  res.json({ ok: true, region: region.code, source: req.get('x-riot-token') ? 'header' : 'env' });
 });
 
 router.get('/account/:gameName/:tagLine', async (req, res) => {
