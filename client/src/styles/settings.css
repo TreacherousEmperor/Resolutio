@@ -1,0 +1,128 @@
+/* Nastavení účtu */
+.settings-layout {
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.settings-nav {
+  position: sticky;
+  top: 86px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+}
+
+.settings-nav a,
+.settings-logout {
+  padding: 8px 12px;
+  border-radius: 7px;
+  color: var(--text-2);
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.settings-nav a:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.settings-logout {
+  background: none;
+  border: 0;
+  color: var(--red);
+  cursor: pointer;
+}
+
+.settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.settings-card {
+  padding: 24px;
+  scroll-margin-top: 86px;
+}
+
+.settings-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.settings-card > .text-muted {
+  font-size: 0.88rem;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.settings-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.claimed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #0e0f14;
+}
+
+.claimed > div {
+  flex: 1;
+}
+
+.key-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: rgba(63, 207, 142, 0.1);
+  color: var(--green);
+  font-size: 0.8rem;
+}
+
+.key-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+@media (max-width: 900px) {
+  .settings-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .settings-nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .settings-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .settings-actions .btn {
+    flex: 1;
+  }
+}

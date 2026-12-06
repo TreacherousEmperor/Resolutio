@@ -1,0 +1,13 @@
+// Povinné upozornění podle pravidel Riot Games pro aplikace třetích stran.
+function RiotNotice() {
+  return (
+    <aside className="riot-notice">
+      <strong>Riot Games notice</strong>
+      Resolutio isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone
+      officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties
+      are trademarks or registered trademarks of Riot Games, Inc.
+    </aside>
+  )
+}
+
+export default RiotNotice
